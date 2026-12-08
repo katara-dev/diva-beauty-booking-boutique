@@ -103,7 +103,7 @@ function SelectRow({
           <span className="mt-0.5 block text-xs text-muted-foreground">{subtitle}</span>
         ) : null}
       </span>
-      {right ? <span className="shrink-0 font-display text-xl text-gold">{right}</span> : null}
+      {right ? <span className="shrink-0 font-display text-xl text-bronze">{right}</span> : null}
     </button>
   );
 }
@@ -326,7 +326,7 @@ export function BookingFlow({
     return (
       <div ref={topRef} className="mx-auto max-w-2xl scroll-mt-24 px-5 py-14 md:py-20">
         <div className="border border-gold bg-card p-7 text-center md:p-12">
-          <CheckCircle2 className="mx-auto size-12 text-gold" strokeWidth={1} />
+          <CheckCircle2 className="mx-auto size-12 text-bronze" strokeWidth={1} />
           <p className="eyebrow mt-6">Demo booking confirmed</p>
           <h1 className="mt-3 text-4xl md:text-5xl">Thank you, {confirmed.customer.name.split(" ")[0]}</h1>
           <p className="mt-6 text-sm text-muted-foreground">Your demo booking ID</p>
@@ -378,7 +378,7 @@ export function BookingFlow({
     <div ref={topRef} className="mx-auto max-w-7xl scroll-mt-24 px-5 py-10 md:px-10 md:py-14">
       <p className="eyebrow">Book an appointment</p>
       <h1 className="mt-3 text-4xl md:text-5xl">
-        Step {step} of 7 <span className="text-gold">·</span> {steps[step - 1]}
+        Step {step} of 7 <span className="text-bronze">·</span> {steps[step - 1]}
       </h1>
       <ol className="mt-6 grid grid-cols-7 gap-1.5" aria-label="Booking progress">
         {steps.map((label, i) => (
@@ -437,7 +437,7 @@ export function BookingFlow({
                           <span>
                             {c.name}
                             {count > 0 ? (
-                              <span className="ml-3 font-sans text-xs text-gold">{count} selected</span>
+                              <span className="ml-3 font-sans text-xs text-bronze">{count} selected</span>
                             ) : null}
                           </span>
                         </AccordionTrigger>
@@ -704,7 +704,7 @@ export function BookingFlow({
                     Advance booking fee
                     {db.settings.advanceType === "percent" ? ` (${db.settings.advanceValue}%)` : ""}
                   </dt>
-                  <dd data-testid="summary-advance" className="font-display text-2xl text-gold">
+                  <dd data-testid="summary-advance" className="font-display text-2xl text-bronze">
                     {formatINR(advance)}
                   </dd>
                 </div>
@@ -726,7 +726,7 @@ export function BookingFlow({
               <div className="mt-6 grid grid-cols-2 gap-4 border-y border-border py-5 text-sm">
                 <div>
                   <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Advance due now</p>
-                  <p className="mt-1 font-display text-4xl text-gold">{formatINR(advance)}</p>
+                  <p className="mt-1 font-display text-4xl text-bronze">{formatINR(advance)}</p>
                 </div>
                 <div className="text-right">
                   <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Balance at studio</p>
@@ -747,7 +747,7 @@ export function BookingFlow({
                         method === id ? "border-gold bg-accent/50" : "border-border hover:border-gold/70",
                       )}
                     >
-                      <Icon className="size-5 shrink-0 text-gold" strokeWidth={1.25} />
+                      <Icon className="size-5 shrink-0 text-bronze" strokeWidth={1.25} />
                       <span>
                         <span className="block text-sm font-normal">{label}</span>
                         <span className="block text-xs text-muted-foreground">{hint}</span>
@@ -821,7 +821,7 @@ export function BookingFlow({
                   type="button"
                   onClick={back}
                   disabled={payState === "processing"}
-                  className="flex items-center gap-2 text-xs uppercase tracking-[0.22em] hover:text-gold disabled:opacity-40"
+                  className="flex items-center gap-2 text-xs uppercase tracking-[0.22em] hover:text-bronze disabled:opacity-40"
                 >
                   <ArrowLeft className="size-3.5" /> Back
                 </button>
@@ -878,7 +878,7 @@ export function BookingFlow({
               </div>
               <div className="flex items-baseline justify-between gap-3 pt-2">
                 <dt>Total</dt>
-                <dd className="font-display text-3xl text-gold">{formatINR(total)}</dd>
+                <dd className="font-display text-3xl text-bronze">{formatINR(total)}</dd>
               </div>
             </dl>
           </div>

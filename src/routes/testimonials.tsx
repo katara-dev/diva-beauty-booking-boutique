@@ -26,7 +26,7 @@ function TestimonialsPage() {
             <Reveal key={t.name} delay={(i % 3) * 80} className="h-full">
               <figure className="flex h-full flex-col border border-border bg-card p-8">
                 <div className="flex items-center justify-between">
-                  <Quote className="size-6 text-gold" strokeWidth={1} />
+                  <Quote className="size-6 text-bronze" strokeWidth={1} />
                   <span className="flex gap-1" aria-label="5 out of 5 stars">
                     {[0, 1, 2, 3, 4].map((n) => (
                       <Star key={n} className="size-3.5 fill-gold text-gold" />
@@ -45,7 +45,7 @@ function TestimonialsPage() {
           ))}
         </div>
         <div className="mt-14 text-center">
-          <Link to="/book" className="btn-luxe">
+          <Link to="/booking" className="btn-luxe">
             Book your visit
           </Link>
         </div>

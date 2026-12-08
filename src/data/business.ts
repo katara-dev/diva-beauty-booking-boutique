@@ -2,6 +2,7 @@
 export const business = {
   name: "DivaÉ",
   tagline: "The art of quiet glamour",
+  strapline: ["Beauty", "Bridal", "Wellness"],
   phoneDisplay: "+91 98765 43210",
   phoneHref: "tel:+919876543210",
   whatsappNumber: "919876543210",

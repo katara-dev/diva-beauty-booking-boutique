@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero, SectionHeading } from "@/components/site/blocks";
 import { Reveal } from "@/components/site/Reveal";
 import { SiteLayout } from "@/components/site/SiteLayout";
-import { images } from "@/data/images";
+import { brand, images } from "@/data/images";
 import { pageHead } from "@/lib/seo";
 import { useDb } from "@/lib/store";
 
@@ -62,13 +62,38 @@ function AboutPage() {
         </Reveal>
       </section>
 
+      <section className="bg-espresso text-background">
+        <div className="mx-auto grid max-w-7xl items-center lg:grid-cols-[1.4fr_1fr]">
+          <Reveal>
+            <img
+              src={brand.logoWall}
+              alt="The illuminated gold DivaÉ logo — Beauty, Bridal, Wellness — on the studio wall"
+              loading="lazy"
+              width={1774}
+              height={887}
+              className="aspect-[2/1] w-full object-cover"
+            />
+          </Reveal>
+          <Reveal delay={120} className="px-5 py-14 md:px-10 lg:px-14">
+            <p className="eyebrow">Our Mark</p>
+            <h2 className="mt-4 text-4xl leading-[1.1]">A name, lit in gold</h2>
+            <div className="gold-rule mt-6" />
+            <p className="mt-6 text-sm leading-relaxed text-background/75">
+              The DivaÉ emblem holds a woman's profile within the letter D — a quiet promise that
+              every guest is at the centre of our work. Beneath it sit the three things we do:
+              beauty, bridal and wellness.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
       <section className="bg-cream py-20">
         <div className="mx-auto max-w-7xl px-5 md:px-10">
           <SectionHeading eyebrow="Our Philosophy" title="What we hold to" />
           <div className="mt-14 grid gap-px bg-border md:grid-cols-2 lg:grid-cols-4">
             {values.map(([title, text], i) => (
               <div key={title} className="bg-cream p-8">
-                <p className="font-display text-4xl text-gold/70">{String(i + 1).padStart(2, "0")}</p>
+                <p className="font-display text-4xl text-bronze/70">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="mt-4 text-2xl">{title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{text}</p>
               </div>

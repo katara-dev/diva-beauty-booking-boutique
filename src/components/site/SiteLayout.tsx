@@ -4,13 +4,16 @@ import { useState, type ReactNode } from "react";
 
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { business, whatsappLink } from "@/data/business";
+import { brand } from "@/data/images";
+import { cn } from "@/lib/utils";
 
 const nav = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
   { to: "/services", label: "Services" },
   { to: "/packages", label: "Packages" },
   { to: "/bridal", label: "Bridal" },
   { to: "/gallery", label: "Gallery" },
-  { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
@@ -20,11 +23,36 @@ const footerExplore = [
   { to: "/faq", label: "FAQ" },
 ] as const;
 
+/** The DivaÉ emblem from the official logo. Height is set by the caller; width follows. */
+export function Emblem({ className = "" }: { className?: string }) {
+  return (
+    <img
+      src={brand.emblem}
+      alt=""
+      width={248}
+      height={240}
+      className={cn("w-auto shrink-0 object-contain", className)}
+    />
+  );
+}
+
+/** Header-sized brand lockup: emblem beside the wordmark, spelt exactly as in the logo. */
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
-    <span className={`font-display text-3xl tracking-[0.18em] ${className}`}>
-      DIVA<span className="text-gold">É</span>
+    <span className={cn("inline-flex items-center gap-2.5", className)}>
+      <Emblem className="h-9 md:h-11" />
+      <span className="font-display text-[1.75rem] leading-none font-medium tracking-[0.04em] text-bronze md:text-[2rem]">
+        DivaÉ
+      </span>
     </span>
+  );
+}
+
+export function Strapline({ className = "" }: { className?: string }) {
+  return (
+    <p className={cn("text-[0.62rem] font-normal uppercase tracking-[0.34em]", className)}>
+      {business.strapline.join("  |  ")}
+    </p>
   );
 }
 
@@ -36,20 +64,21 @@ function Header() {
         <Link to="/" aria-label="DivaÉ home">
           <Wordmark />
         </Link>
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="Main">
           {nav.map((item) => (
             <Link
               key={item.to}
               to={item.to}
-              className="link-underline pb-1 text-[0.72rem] font-normal uppercase tracking-[0.22em] text-foreground/80 hover:text-foreground"
-              activeProps={{ className: "text-foreground bg-size-[100%_1px]" }}
+              activeOptions={{ exact: item.to === "/" }}
+              className="link-underline pb-1 text-[0.72rem] font-normal uppercase tracking-[0.2em] text-foreground/75 hover:text-foreground"
+              activeProps={{ className: "text-bronze bg-size-[100%_1px]", "aria-current": "page" }}
             >
               {item.label}
             </Link>
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <Link to="/book" className="btn-luxe hidden min-h-10 px-5 sm:inline-flex">
+          <Link to="/booking" className="btn-luxe hidden min-h-10 px-5 sm:inline-flex">
             Book Appointment
           </Link>
           <Sheet open={open} onOpenChange={setOpen}>
@@ -59,22 +88,24 @@ function Header() {
             >
               <Menu className="size-5" strokeWidth={1.25} />
             </SheetTrigger>
-            <SheetContent side="right" className="w-[86vw] max-w-sm bg-background p-8">
+            <SheetContent side="right" className="w-[86vw] max-w-sm overflow-y-auto bg-background p-8">
               <SheetTitle className="sr-only">Menu</SheetTitle>
               <Wordmark />
-              <nav className="mt-10 flex flex-col" aria-label="Mobile">
-                {[{ to: "/", label: "Home" } as const, ...footerExplore].map((item) => (
+              <nav className="mt-8 flex flex-col" aria-label="Mobile">
+                {footerExplore.map((item) => (
                   <Link
                     key={item.to}
                     to={item.to}
+                    activeOptions={{ exact: item.to === "/" }}
+                    activeProps={{ className: "text-bronze italic" }}
                     onClick={() => setOpen(false)}
-                    className="border-b border-border py-4 font-display text-2xl"
+                    className="border-b border-border py-3.5 font-display text-2xl"
                   >
                     {item.label}
                   </Link>
                 ))}
               </nav>
-              <Link to="/book" onClick={() => setOpen(false)} className="btn-luxe mt-8 w-full">
+              <Link to="/booking" onClick={() => setOpen(false)} className="btn-luxe mt-8 w-full">
                 Book Appointment
               </Link>
             </SheetContent>
@@ -90,8 +121,14 @@ function Footer() {
     <footer className="bg-espresso text-background">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-2 md:px-10 lg:grid-cols-4 lg:py-20">
         <div>
-          <Wordmark />
-          <p className="mt-5 max-w-xs text-sm leading-relaxed text-background/70">
+          <Link to="/" aria-label="DivaÉ home" className="inline-flex flex-col items-start gap-3">
+            <Emblem className="h-16" />
+            <span className="font-display text-4xl leading-none font-medium tracking-[0.04em] text-gold">
+              DivaÉ
+            </span>
+            <Strapline className="text-background/70" />
+          </Link>
+          <p className="mt-6 max-w-xs text-sm leading-relaxed text-background/70">
             A premium beauty parlour, makeup studio and salon devoted to considered, quietly
             glamorous beauty.
           </p>
@@ -180,7 +217,7 @@ function Footer() {
             Choose your services, your artist and your time — in a few unhurried steps.
           </p>
           <Link
-            to="/book"
+            to="/booking"
             className="btn-luxe mt-6 border-gold bg-gold text-espresso hover:border-background hover:bg-background"
           >
             Book Appointment
@@ -208,7 +245,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
-      <main className="flex-1">{children}</main>
+      <main className="animate-page-in flex-1">{children}</main>
       <Footer />
     </div>
   );

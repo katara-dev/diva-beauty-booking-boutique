@@ -46,7 +46,7 @@ function ServicesPage() {
             <a
               key={g.category.id}
               href={`#${g.category.id}`}
-              className="shrink-0 text-[0.7rem] uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-gold"
+              className="shrink-0 text-[0.7rem] uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-bronze"
             >
               {g.category.name}
             </a>
@@ -70,7 +70,7 @@ function ServicesPage() {
             <section key={g.category.id} id={g.category.id} className="scroll-mt-36 py-12 md:py-16">
               <Reveal>
                 <div className="grid gap-2 border-b border-border pb-6 md:grid-cols-[auto_1fr] md:items-end md:gap-8">
-                  <p className="font-display text-5xl text-gold/70">
+                  <p className="font-display text-5xl text-bronze/70">
                     {String(index + 1).padStart(2, "0")}
                   </p>
                   <div>

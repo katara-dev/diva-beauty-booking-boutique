@@ -67,7 +67,7 @@ function ContactPage() {
           </p>
           <ul className="mt-8 space-y-6">
             <li className="flex gap-4">
-              <MapPin className="mt-1 size-5 shrink-0 text-gold" strokeWidth={1.25} />
+              <MapPin className="mt-1 size-5 shrink-0 text-bronze" strokeWidth={1.25} />
               <div>
                 {business.addressLines.map((line) => (
                   <p key={line}>{line}</p>
@@ -76,39 +76,39 @@ function ContactPage() {
                   href={business.mapsUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-1 inline-block text-sm underline underline-offset-4 hover:text-gold"
+                  className="mt-1 inline-block text-sm underline underline-offset-4 hover:text-bronze"
                 >
                   Open in Maps
                 </a>
               </div>
             </li>
             <li className="flex gap-4">
-              <Phone className="mt-1 size-5 shrink-0 text-gold" strokeWidth={1.25} />
-              <a href={business.phoneHref} className="hover:text-gold">
+              <Phone className="mt-1 size-5 shrink-0 text-bronze" strokeWidth={1.25} />
+              <a href={business.phoneHref} className="hover:text-bronze">
                 {business.phoneDisplay}
               </a>
             </li>
             <li className="flex gap-4">
-              <MessageCircle className="mt-1 size-5 shrink-0 text-gold" strokeWidth={1.25} />
+              <MessageCircle className="mt-1 size-5 shrink-0 text-bronze" strokeWidth={1.25} />
               <a
                 href={whatsappLink("Hello DivaÉ, I would like to book an appointment.")}
                 target="_blank"
                 rel="noreferrer"
-                className="hover:text-gold"
+                className="hover:text-bronze"
               >
                 Chat on WhatsApp
               </a>
             </li>
             <li className="flex gap-4">
-              <Mail className="mt-1 size-5 shrink-0 text-gold" strokeWidth={1.25} />
-              <a href={`mailto:${business.email}`} className="hover:text-gold">
+              <Mail className="mt-1 size-5 shrink-0 text-bronze" strokeWidth={1.25} />
+              <a href={`mailto:${business.email}`} className="hover:text-bronze">
                 {business.email}
               </a>
             </li>
           </ul>
 
           <h2 className="mt-12 flex items-center gap-3 text-3xl">
-            <Clock className="size-5 text-gold" strokeWidth={1.25} /> Opening hours
+            <Clock className="size-5 text-bronze" strokeWidth={1.25} /> Opening hours
           </h2>
           <dl className="mt-6 divide-y divide-border border-y border-border">
             {db.settings.hours.map((h, i) => (

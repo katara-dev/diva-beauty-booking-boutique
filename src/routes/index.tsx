@@ -1,12 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Instagram, Quote } from "lucide-react";
+import { ArrowRight, Clock, Instagram, MapPin, Phone, Quote } from "lucide-react";
 
 import { PackageCard, SectionHeading, ServiceCard } from "@/components/site/blocks";
 import { Reveal } from "@/components/site/Reveal";
 import { SiteLayout } from "@/components/site/SiteLayout";
+import { TransformationFilm } from "@/components/site/TransformationFilm";
 import { business } from "@/data/business";
 import { testimonials } from "@/data/content";
-import { gallery, images } from "@/data/images";
+import { brand, gallery, images } from "@/data/images";
+import { formatTime } from "@/lib/booking";
 import { useDb } from "@/lib/store";
 
 // The home route ships no og:image, so serve-time hosting can inject the
@@ -14,13 +16,13 @@ import { useDb } from "@/lib/store";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "DivaÉ — Luxury Beauty, Makeup & Bridal Studio" },
+      { title: "DivaÉ — Beauty, Bridal & Wellness" },
       {
         name: "description",
         content:
           "DivaÉ is a premium beauty parlour, makeup studio and salon. Signature hair, skin, nails and bridal artistry — book your appointment online.",
       },
-      { property: "og:title", content: "DivaÉ — Luxury Beauty, Makeup & Bridal Studio" },
+      { property: "og:title", content: "DivaÉ — Beauty, Bridal & Wellness" },
       {
         property: "og:description",
         content: "Signature hair, skin, nails and bridal artistry. Book your appointment online.",
@@ -32,17 +34,14 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const disciplines = [
-  { title: "Hair", text: "Cuts, colour & care", image: images.hair, anchor: "hair-cut" },
-  { title: "Skin", text: "Facials & rituals", image: images.skin, anchor: "facials" },
-  { title: "Nails", text: "Art & extensions", image: images.nails, anchor: "nails" },
-  { title: "Makeup", text: "Party to bridal", image: images.makeup, anchor: "party" },
-] as const;
+const dayNames = ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"];
 
 function Index() {
   const db = useDb();
   const featuredServices = db.services.filter((s) => s.enabled && s.featured).slice(0, 6);
   const featuredPackages = db.packages.filter((p) => p.featured).slice(0, 3);
+  const openHours = db.settings.hours.find((h) => !h.closed);
+  const closedDays = db.settings.hours.flatMap((h, i) => (h.closed ? [dayNames[i] ?? ""] : []));
 
   return (
     <SiteLayout>
@@ -50,9 +49,9 @@ function Index() {
       <section className="relative overflow-hidden bg-cream">
         <div className="mx-auto grid max-w-7xl lg:grid-cols-2">
           <div className="animate-fade-up order-2 flex flex-col justify-center px-5 py-14 md:px-10 lg:order-1 lg:py-24 lg:pr-16">
-            <p className="eyebrow">Beauty Parlour · Makeup Studio · Salon</p>
+            <p className="eyebrow">DivaÉ &nbsp;·&nbsp; {business.strapline.join(" | ")}</p>
             <h1 className="mt-6 text-[3.4rem] leading-[0.98] sm:text-7xl xl:text-[5.5rem]">
-              The art of <em className="font-light text-gold">quiet</em> glamour.
+              The art of <em className="font-light text-bronze">quiet</em> glamour.
             </h1>
             <div className="gold-rule mt-8" />
             <p className="mt-8 max-w-md text-base leading-relaxed text-muted-foreground md:text-lg">
@@ -60,7 +59,7 @@ function Index() {
               you will wear on your wedding day, every detail is shaped around you.
             </p>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-              <Link to="/book" className="btn-luxe">
+              <Link to="/booking" className="btn-luxe">
                 Book Appointment
               </Link>
               <Link to="/services" className="btn-luxe-outline">
@@ -90,7 +89,7 @@ function Index() {
         <p className="mx-auto flex max-w-7xl flex-wrap justify-center gap-x-8 gap-y-2 px-5 font-display text-lg italic text-muted-foreground md:text-xl">
           {["Hair", "Skin", "Nails", "Makeup", "Bridal", "Pre-Bridal"].map((word, i) => (
             <span key={word} className="flex items-center gap-8">
-              {i > 0 ? <span className="hidden text-gold sm:inline">✦</span> : null}
+              {i > 0 ? <span className="hidden text-bronze sm:inline">✦</span> : null}
               {word}
             </span>
           ))}
@@ -144,36 +143,6 @@ function Index() {
         </Reveal>
       </section>
 
-      {/* Disciplines */}
-      <section className="bg-cream py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-5 md:px-10">
-          <SectionHeading eyebrow="The Menu" title="Four disciplines, one standard" />
-          <div className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
-            {disciplines.map((d, i) => (
-              <Reveal key={d.title} delay={i * 90}>
-                <Link to="/services" hash={d.anchor} className="group relative block overflow-hidden">
-                  <img
-                    src={d.image}
-                    alt={`${d.title} services at DivaÉ`}
-                    loading="lazy"
-                    width={1152}
-                    height={1440}
-                    className="aspect-[3/4] w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-linear-to-t from-espresso/75 via-espresso/10 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-5 text-background">
-                    <h3 className="text-3xl">{d.title}</h3>
-                    <p className="mt-1 text-xs uppercase tracking-[0.2em] text-background/80">
-                      {d.text}
-                    </p>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Featured services */}
       <section className="mx-auto max-w-7xl px-5 py-20 md:px-10 lg:py-28">
         <SectionHeading eyebrow="Signature Services" title="Most loved at DivaÉ">
@@ -194,7 +163,7 @@ function Index() {
         )}
         <div className="mt-12 text-center">
           <Link to="/services" className="btn-luxe-outline">
-            View the full menu
+            View all services
           </Link>
         </div>
       </section>
@@ -228,7 +197,7 @@ function Index() {
       {/* Bridal */}
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 md:px-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20 lg:py-28">
         <Reveal>
-          <SectionHeading eyebrow="The Bridal Atelier" title={<>For the day you will remember <em className="text-gold">always</em></>} align="left">
+          <SectionHeading eyebrow="The Bridal Atelier" title={<>For the day you will remember <em className="text-bronze">always</em></>} align="left">
             Bridal makeup at DivaÉ begins with a private consultation and trial, and ends with a
             look that feels unmistakably yours — luminous in person, flawless on camera, and
             composed from the first ritual to the last photograph.
@@ -237,7 +206,7 @@ function Index() {
             <Link to="/bridal" className="btn-luxe">
               The bridal showcase
             </Link>
-            <Link to="/book" search={{ package: "maharani" }} className="btn-luxe-outline">
+            <Link to="/booking" search={{ package: "maharani" }} className="btn-luxe-outline">
               Reserve your date
             </Link>
           </div>
@@ -262,6 +231,8 @@ function Index() {
         </Reveal>
       </section>
 
+      <TransformationFilm />
+
       {/* Testimonials */}
       <section className="bg-accent/50 py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-5 md:px-10">
@@ -270,7 +241,7 @@ function Index() {
             {testimonials.slice(0, 3).map((t, i) => (
               <Reveal key={t.name} delay={i * 90} className="h-full">
                 <figure className="flex h-full flex-col bg-background p-8">
-                  <Quote className="size-6 text-gold" strokeWidth={1} />
+                  <Quote className="size-6 text-bronze" strokeWidth={1} />
                   <blockquote className="mt-5 flex-1 font-display text-2xl leading-snug italic">
                     “{t.quote}”
                   </blockquote>
@@ -286,8 +257,8 @@ function Index() {
           </div>
           <p className="mt-8 text-center text-xs text-muted-foreground">
             Sample reviews shown for demonstration.{" "}
-            <Link to="/testimonials" className="underline underline-offset-4 hover:text-gold">
-              Read more
+            <Link to="/testimonials" className="underline underline-offset-4 hover:text-bronze">
+              View all reviews
             </Link>
           </p>
         </div>
@@ -323,15 +294,66 @@ function Index() {
         </div>
       </section>
 
-      {/* Closing call */}
-      <section className="border-t border-border bg-cream px-5 py-20 text-center lg:py-24">
-        <p className="eyebrow">Your appointment awaits</p>
-        <h2 className="mx-auto mt-5 max-w-2xl text-4xl leading-tight md:text-5xl">
-          Reserve an hour that is entirely your own
-        </h2>
-        <Link to="/book" className="btn-luxe mt-10">
-          Book Appointment
-        </Link>
+      {/* Contact & location */}
+      <section className="border-t border-border bg-cream">
+        <div className="mx-auto grid max-w-7xl items-stretch lg:grid-cols-2">
+          <Reveal className="relative min-h-64 lg:min-h-full">
+            <img
+              src={brand.logoWall}
+              alt="The illuminated DivaÉ logo on the studio's reception wall"
+              loading="lazy"
+              width={1774}
+              height={887}
+              className="size-full object-cover lg:absolute lg:inset-0"
+            />
+          </Reveal>
+          <Reveal delay={120} className="px-5 py-16 md:px-10 lg:py-24 lg:pl-16">
+            <SectionHeading eyebrow="Visit the Studio" title="Find us, and stay a while" align="left" />
+            <ul className="mt-10 space-y-6 text-sm">
+              <li className="flex gap-4">
+                <MapPin className="mt-0.5 size-5 shrink-0 text-bronze" strokeWidth={1.25} />
+                <span>
+                  {business.addressLines.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </span>
+              </li>
+              <li className="flex gap-4">
+                <Phone className="mt-0.5 size-5 shrink-0 text-bronze" strokeWidth={1.25} />
+                <a href={business.phoneHref} className="hover:text-bronze">
+                  {business.phoneDisplay}
+                </a>
+              </li>
+              <li className="flex gap-4">
+                <Clock className="mt-0.5 size-5 shrink-0 text-bronze" strokeWidth={1.25} />
+                <span>
+                  {openHours ? (
+                    <span className="block">
+                      Open {formatTime(openHours.open)} – {formatTime(openHours.close)}
+                    </span>
+                  ) : null}
+                  {closedDays.length > 0 ? (
+                    <span className="block text-muted-foreground">
+                      Closed on {closedDays.join(", ")}
+                    </span>
+                  ) : (
+                    <span className="block text-muted-foreground">Open all week</span>
+                  )}
+                </span>
+              </li>
+            </ul>
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+              <Link to="/booking" className="btn-luxe">
+                Book Appointment
+              </Link>
+              <Link to="/contact" className="btn-luxe-outline">
+                Contact &amp; directions
+              </Link>
+            </div>
+          </Reveal>
+        </div>
       </section>
     </SiteLayout>
   );

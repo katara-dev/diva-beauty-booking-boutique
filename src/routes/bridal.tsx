@@ -35,7 +35,7 @@ function BridalPage() {
     <SiteLayout>
       <PageHero
         eyebrow="The Bridal Atelier"
-        title={<>Bridal artistry, made to be <em className="text-gold">remembered</em></>}
+        title={<>Bridal artistry, made to be <em className="text-bronze">remembered</em></>}
         image={images.bridal}
         imageAlt="Bride in blush and ivory with soft-glam bridal makeup"
       >
@@ -74,7 +74,7 @@ function BridalPage() {
           <ol className="mt-14 grid gap-px bg-border md:grid-cols-2 lg:grid-cols-4">
             {journey.map(([title, text], i) => (
               <li key={title} className="bg-cream p-8">
-                <p className="font-display text-4xl text-gold/70">{String(i + 1).padStart(2, "0")}</p>
+                <p className="font-display text-4xl text-bronze/70">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="mt-4 text-2xl">{title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{text}</p>
               </li>
@@ -109,7 +109,7 @@ function BridalPage() {
         <p className="eyebrow">Limited dates each season</p>
         <h2 className="mx-auto mt-5 max-w-2xl text-4xl leading-tight md:text-5xl">Begin with a bridal trial</h2>
         <Link
-          to="/book"
+          to="/booking"
           search={{ service: "bridal-trial" }}
           className="btn-luxe mt-10 border-gold bg-gold text-espresso hover:border-background hover:bg-background"
         >

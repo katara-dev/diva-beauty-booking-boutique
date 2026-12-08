@@ -10,6 +10,11 @@ import makeup from "@/assets/makeup.jpg";
 import nails from "@/assets/nails.jpg";
 import salon from "@/assets/salon.jpg";
 import skin from "@/assets/skin.jpg";
+import emblemAsset from "@/assets/divae-emblem.png.asset.json";
+import logoWallAsset from "@/assets/divae-logo-wall.webp.asset.json";
+
+// The official DivaÉ logo: the emblem cut from the signage photo, and the photo itself.
+export const brand = { emblem: emblemAsset.url, logoWall: logoWallAsset.url };
 
 export const images = {
   hero,

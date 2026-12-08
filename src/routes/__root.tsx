@@ -82,10 +82,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "DivaÉ — Luxury Beauty, Makeup & Bridal Studio" },
+      { title: "DivaÉ — Beauty, Bridal & Wellness" },
       { name: "description", content: "DivaÉ is a premium beauty parlour, makeup studio and salon. Explore services, bridal packages and book your appointment online." },
       { name: "author", content: "DivaÉ" },
-      { property: "og:title", content: "DivaÉ — Luxury Beauty, Makeup & Bridal Studio" },
+      { property: "og:title", content: "DivaÉ — Beauty, Bridal & Wellness" },
       { property: "og:description", content: "DivaÉ is a premium beauty parlour, makeup studio and salon. Explore services, bridal packages and book your appointment online." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -95,7 +95,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

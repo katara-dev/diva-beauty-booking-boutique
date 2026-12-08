@@ -91,7 +91,7 @@ export function ServiceCard({ service }: { service: Service }) {
     <article className="group flex h-full flex-col border border-border bg-card p-6 transition-all duration-500 hover:-translate-y-1 hover:border-gold hover:shadow-soft md:p-7">
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4">
         <h3 className="min-w-0 text-2xl leading-tight">{service.name}</h3>
-        <p className="shrink-0 font-display text-2xl text-gold">{formatINR(service.price)}</p>
+        <p className="shrink-0 font-display text-2xl text-bronze">{formatINR(service.price)}</p>
       </div>
       <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
         {service.description}
@@ -102,10 +102,10 @@ export function ServiceCard({ service }: { service: Service }) {
           {formatDuration(service.duration)}
         </span>
         <Link
-          to="/book"
+          to="/booking"
           search={{ service: service.id }}
           aria-label={`Book ${service.name}`}
-          className="flex items-center gap-2 text-xs font-normal uppercase tracking-[0.22em] transition-colors group-hover:text-gold"
+          className="flex items-center gap-2 text-xs font-normal uppercase tracking-[0.22em] transition-colors group-hover:text-bronze"
         >
           Book Now
           <ArrowRight className="size-3.5 transition-transform duration-500 group-hover:translate-x-1" />
@@ -170,10 +170,10 @@ export function PackageCard({
               {formatINR(pkg.originalPrice)}
             </p>
           ) : null}
-          <p className="font-display text-4xl leading-none text-gold">{formatINR(pkg.price)}</p>
+          <p className={cn("font-display text-4xl leading-none", dark ? "text-gold" : "text-bronze")}>{formatINR(pkg.price)}</p>
         </div>
         <Link
-          to="/book"
+          to="/booking"
           search={{ package: pkg.id }}
           aria-label={`Book ${pkg.name}`}
           className={cn(
