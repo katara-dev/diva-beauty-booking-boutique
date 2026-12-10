@@ -227,12 +227,15 @@ function Footer() {
       <div className="border-t border-background/15">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-6 text-xs text-background/55 md:flex-row md:items-center md:justify-between md:px-10">
           <p>© 2026 DivaÉ. Demo website — prices, contact details and reviews are sample content.</p>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
             <Link to="/privacy" className="hover:text-gold">
               Privacy Policy
             </Link>
             <Link to="/terms" className="hover:text-gold">
               Terms &amp; Conditions
+            </Link>
+            <Link to="/admin/login" className="hover:text-gold">
+              Admin Login
             </Link>
           </div>
         </div>

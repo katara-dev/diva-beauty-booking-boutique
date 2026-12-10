@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Frontend-only demo: all data lives in `src/lib/store.ts` (browser storage, seeded from `src/data/seed.ts`); read it with `useDb()`. Why: keeps one swap point for a future shared database.
+- Booking rules (slots, totals, advance fee, offers) are pure functions in `src/lib/booking.ts`, tested in `src/test/booking.test.ts`. Why: customer flow and admin must compute the same numbers.
+- Admin screens live in `src/components/admin/` and routes `admin.*`; they never use `SiteLayout`, and the public menu never links to them (only the small footer "Admin Login" link). Why: admin stays separate from the customer site.
+- Admin sign-in (`src/lib/admin-auth.ts`) is a labelled demo, not security; replace with real sign-in before launch.
+- Business details are edited in `src/data/business.ts`, photos in `src/data/images.ts`, the transformation video in `src/data/media.ts`.
