@@ -1,10 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { Facebook, Instagram, Mail, MapPin, Menu, MessageCircle, Phone, Youtube } from "lucide-react";
+import { Facebook, Instagram, Mail, MapPin, Menu, MessageCircle, Phone, UserRound, Youtube } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { business, whatsappLink } from "@/data/business";
 import { brand } from "@/data/images";
+import { useSession } from "@/lib/session";
 import { cn } from "@/lib/utils";
 
 const nav = [
@@ -58,6 +59,10 @@ export function Strapline({ className = "" }: { className?: string }) {
 
 function Header() {
   const [open, setOpen] = useState(false);
+  const { session } = useSession();
+  const account = session
+    ? ({ to: "/account", label: "My account" } as const)
+    : ({ to: "/auth", label: "Sign in" } as const);
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-20 md:px-10">
@@ -78,6 +83,14 @@ function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          <Link
+            to={account.to}
+            aria-label={account.label}
+            className="inline-flex min-h-11 items-center gap-2 px-2 text-[0.72rem] font-normal uppercase tracking-[0.2em] text-foreground/75 hover:text-bronze"
+          >
+            <UserRound className="size-4.5 shrink-0" strokeWidth={1.25} />
+            <span className="whitespace-nowrap lg:hidden xl:inline">{account.label}</span>
+          </Link>
           <Link to="/booking" className="btn-luxe hidden min-h-10 px-5 sm:inline-flex">
             Book Appointment
           </Link>
@@ -107,6 +120,9 @@ function Header() {
               </nav>
               <Link to="/booking" onClick={() => setOpen(false)} className="btn-luxe mt-8 w-full">
                 Book Appointment
+              </Link>
+              <Link to={account.to} onClick={() => setOpen(false)} className="btn-luxe-outline mt-3 w-full">
+                <UserRound className="size-4" strokeWidth={1.25} /> {account.label}
               </Link>
             </SheetContent>
           </Sheet>
@@ -233,6 +249,9 @@ function Footer() {
             </Link>
             <Link to="/terms" className="hover:text-gold">
               Terms &amp; Conditions
+            </Link>
+            <Link to="/auth" className="hover:text-gold">
+              Customer Sign In
             </Link>
             <Link to="/admin/login" className="hover:text-gold">
               Admin Login

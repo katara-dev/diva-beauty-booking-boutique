@@ -14,7 +14,65 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      customer_bookings: {
+        Row: {
+          booking_date: string
+          booking_ref: string
+          booking_time: string
+          created_at: string
+          details: NonNullable<Json>
+          id: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          booking_date: string
+          booking_ref: string
+          booking_time: string
+          created_at?: string
+          details: NonNullable<Json>
+          id?: string
+          status?: string
+          user_id?: string
+        }
+        Update: {
+          booking_date?: string
+          booking_ref?: string
+          booking_time?: string
+          created_at?: string
+          details?: NonNullable<Json>
+          id?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          full_name: string
+          id: string
+          phone: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          full_name?: string
+          id: string
+          phone?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          full_name?: string
+          id?: string
+          phone?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

@@ -1,3 +1,4 @@
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import {
   AlertCircle,
@@ -13,6 +14,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { toast } from "sonner";
 import { z } from "zod";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -38,6 +40,8 @@ import {
   parseISODate,
   toISODate,
 } from "@/lib/booking";
+import { profileQuery, saveBookingToAccount, saveProfile } from "@/lib/customer";
+import { useSession } from "@/lib/session";
 import { newBookingId, updateDb, useDb } from "@/lib/store";
 import type { Appointment, BookingItem, Offer } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -136,6 +140,22 @@ export function BookingFlow({
   const [payState, setPayState] = useState<"idle" | "processing" | "failed">("idle");
   const [stepError, setStepError] = useState("");
   const [confirmed, setConfirmed] = useState<Appointment | null>(null);
+  const [savedToAccount, setSavedToAccount] = useState(false);
+
+  // Signed-in customers get their saved name, phone and email filled in.
+  const { ready: sessionReady, session } = useSession();
+  const queryClient = useQueryClient();
+  const user = session?.user ?? null;
+  const profile = useQuery({ ...profileQuery(user?.id ?? ""), enabled: Boolean(user) });
+  useEffect(() => {
+    if (!user) return;
+    setCustomer((c) => ({
+      ...c,
+      name: c.name || profile.data?.fullName || "",
+      phone: c.phone || profile.data?.phone || "",
+      email: c.email || user.email || "",
+    }));
+  }, [user, profile.data]);
 
   const selectedServices = db.services.filter((s) => s.enabled && serviceIds.includes(s.id));
   const selectedPackages = db.packages.filter((p) => packageIds.includes(p.id));
@@ -304,7 +324,23 @@ export function BookingFlow({
       };
       updateDb((d) => ({ ...d, appointments: [appointment, ...d.appointments] }));
       setPayState("idle");
+      setSavedToAccount(false);
       setConfirmed(appointment);
+      if (user) {
+        saveBookingToAccount(user.id, appointment)
+          .then(() => {
+            setSavedToAccount(true);
+            void queryClient.invalidateQueries({ queryKey: ["my-bookings", user.id] });
+            // Remember the name and phone for next time if the account has none yet.
+            if (profile.data?.fullName && profile.data.phone) return undefined;
+            return saveProfile(
+              user.id,
+              profile.data?.fullName || customer.name.trim(),
+              profile.data?.phone || customer.phone.trim(),
+            ).then(() => queryClient.invalidateQueries({ queryKey: ["profile", user.id] }));
+          })
+          .catch(() => toast.error("Your booking is confirmed, but we could not add it to your account."));
+      }
     }, 1400);
   }
 
@@ -334,8 +370,20 @@ export function BookingFlow({
             {confirmed.id}
           </p>
           <p className="mx-auto mt-6 max-w-md border border-dashed border-gold/60 px-4 py-3 text-xs leading-relaxed text-muted-foreground">
-            This is a demonstration. No payment was taken and no money has been collected. The
-            booking is saved in this browser only.
+            This is a demonstration. No payment was taken and no money has been collected.{" "}
+            {savedToAccount ? (
+              <>
+                The booking is saved to your account — see it under{" "}
+                <Link to="/account" className="text-bronze underline underline-offset-4">
+                  My bookings
+                </Link>
+                .
+              </>
+            ) : user ? (
+              "Saving the booking to your account…"
+            ) : (
+              "The booking is saved in this browser only."
+            )}
           </p>
           <dl className="mt-8 space-y-3 border-t border-border pt-6 text-left text-sm">
             {[
@@ -400,6 +448,15 @@ export function BookingFlow({
         <div className="min-w-0">
           {step === 1 ? (
             <section aria-label="Select services">
+              {sessionReady && !user ? (
+                <p className="mb-5 border border-dashed border-gold/60 bg-card px-4 py-3 text-sm text-muted-foreground">
+                  Have an account?{" "}
+                  <Link to="/auth" search={{ redirect: "/booking" }} className="text-bronze underline underline-offset-4">
+                    Sign in
+                  </Link>{" "}
+                  to fill in your details and keep your bookings in one place — or simply continue as a guest.
+                </p>
+              ) : null}
               <div className="grid grid-cols-2 border border-border" role="tablist">
                 {(["services", "packages"] as const).map((t) => (
                   <button

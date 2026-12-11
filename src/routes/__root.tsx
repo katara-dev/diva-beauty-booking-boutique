@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
+import { onIdentityChange } from "@/lib/session";
 
 function NotFoundComponent() {
   return (
@@ -127,6 +128,17 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+
+  // Refresh pages and saved data when a customer signs in or out.
+  useEffect(
+    () =>
+      onIdentityChange((signedIn) => {
+        void router.invalidate();
+        if (signedIn) void queryClient.invalidateQueries();
+      }),
+    [router, queryClient],
+  );
 
   return (
     <QueryClientProvider client={queryClient}>
